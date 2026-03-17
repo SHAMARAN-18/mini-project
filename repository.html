@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>E-Invoice System</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+text-align:center;
+}
+
+.container{
+width:600px;
+margin:auto;
+margin-top:50px;
+background:white;
+padding:25px;
+box-shadow:0px 0px 10px gray;
+border-radius:8px;
+}
+
+input,select{
+width:90%;
+padding:10px;
+margin:6px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+background:#4169E1;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#668cff;
+}
+
+table{
+width:100%;
+margin-top:15px;
+border-collapse:collapse;
+}
+
+table,th,td{
+border:1px solid #ccc;
+padding:8px;
+}
+
+th{
+background:#4169E1;
+color:white;
+}
+
+.hidden{
+display:none;
+}
+
+h2{
+color:#333;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="loginPage" class="container">
+
+<h2>E-Invoice Login</h2>
+
+<input id="loginEmail" placeholder="Email">
+
+<input id="loginPass" type="password" placeholder="Password">
+
+<br>
+
+<button onclick="login()">Login</button>
+
+<p>Don't have account?</p>
+
+<button onclick="showSignup()">Create Account</button>
+
+</div>
+
+
+<!-- SIGNUP PAGE -->
+
+<div id="signupPage" class="container hidden">
+
+<h2>Create Account</h2>
+
+<input id="signupEmail" placeholder="Email">
+
+<input id="signupUser" placeholder="Username">
+
+<input id="signupGST" placeholder="GSTIN">
+
+<input id="signupPass" type="password" placeholder="Password">
+
+<br>
+
+<button onclick="signup()">Sign Up</button>
+
+<br><br>
+
+<button onclick="showLogin()">Back to Login</button>
+
+</div>
+
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="container hidden">
+
+<h2>E-Way Bill Generator</h2>
+
+<select id="mode">
+<option>Road</option>
+<option>Rail</option>
+<option>Air</option>
+<option>Ship</option>
+</select>
+
+<input id="distance" type="number" placeholder="Approx Distance">
+
+<input id="senderGST" placeholder="Sender GSTIN">
+
+<input id="receiverAddress" placeholder="Receiver Address">
+
+<h3>Product Details</h3>
+
+<input id="qty" placeholder="Quantity">
+
+<input id="hsn" placeholder="HSN Code">
+
+<input id="product" placeholder="Product Name">
+
+<input id="amount" placeholder="Taxable Amount">
+
+<button onclick="addProduct()">Add Product</button>
+
+<table id="productTable">
+
+<tr>
+<th>Qty</th>
+<th>HSN</th>
+<th>Product</th>
+<th>Amount</th>
+</tr>
+
+</table>
+
+<h3>Total Amount: ₹ <span id="total">0</span></h3>
+
+<button onclick="generateInvoice()">Generate Invoice</button>
+
+</div>
+
+<script>
+
+let users=[]
+let total=0
+
+function showSignup(){
+document.getElementById("loginPage").classList.add("hidden")
+document.getElementById("signupPage").classList.remove("hidden")
+}
+
+function showLogin(){
+document.getElementById("signupPage").classList.add("hidden")
+document.getElementById("loginPage").classList.remove("hidden")
+}
+
+function signup(){
+
+let email=document.getElementById("signupEmail").value
+let pass=document.getElementById("signupPass").value
+
+users.push({email:email,password:pass})
+
+alert("Account Created Successfully")
+
+showLogin()
+
+}
+
+function login(){
+
+let email=document.getElementById("loginEmail").value
+let pass=document.getElementById("loginPass").value
+
+let found=users.find(u=>u.email==email && u.password==pass)
+
+if(found){
+
+alert("Welcome "+email)
+
+document.getElementById("loginPage").classList.add("hidden")
+
+document.getElementById("dashboard").classList.remove("hidden")
+
+}
+
+else{
+
+alert("Invalid Login")
+
+}
+
+}
+
+function addProduct(){
+
+let qty=document.getElementById("qty").value
+let hsn=document.getElementById("hsn").value
+let product=document.getElementById("product").value
+let amount=document.getElementById("amount").value
+
+let table=document.getElementById("productTable")
+
+let row=table.insertRow()
+
+row.insertCell(0).innerHTML=qty
+row.insertCell(1).innerHTML=hsn
+row.insertCell(2).innerHTML=product
+row.insertCell(3).innerHTML=amount
+
+total+=Number(amount)
+
+document.getElementById("total").innerHTML=total
+
+}
+
+function generateInvoice(){
+
+alert("Invoice Generated Successfully!")
+
+window.print()
+
+}
+
+</script>
+
+</body>
+
+</html>
